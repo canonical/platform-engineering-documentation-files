@@ -36,4 +36,4 @@ vale==3.22.0.0
 
 # Added from sphinx-stack 3.0
 ulwazi==1.0
-sphinx-modern-pdf-style==0.1
+sphinx-modern-pdf-style==0.1.3
