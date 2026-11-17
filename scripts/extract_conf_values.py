@@ -53,7 +53,6 @@ def extract_conf_values(conf_path: str) -> dict:
         "github_url": "github_url",
         "repo_default_branch": "repo_default_branch",
         "repo_folder": "repo_folder",
-        "display_contributors": "display_contributors",
     }
 
     # ── Non-Copier config (re-applied in Phase 6) ──────────────

@@ -43,7 +43,6 @@ repository's `.copier-answers.yml`.
 
 | Variable | Type | Default | Help | Used in |
 |---|---|---|---|---|
-| `display_contributors` | `bool` | `false` | Show a list of contributors on each page? | `docs/conf.py` |
 | `source_edit_link` | `str` | `""` | URL for the "Edit on GitHub" link on each page. Leave empty to hide the edit button. | `docs/conf.py` |
 | `llms_txt_description` | `str` | `""` | Short description for `llms.txt` | `docs/conf.py` |
 | `linkcheck_timeout` | `int` | `30` | Seconds to wait for each link check request. Lower = faster, higher = fewer timeouts. | `docs/conf.py` |

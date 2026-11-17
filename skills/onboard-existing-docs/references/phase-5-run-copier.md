@@ -47,7 +47,6 @@ copier copy --defaults --overwrite \
   --data "rtd_slug=juju/docs/my-charm" \
   --data "old_domain=canonical-my-charm.readthedocs-hosted.com" \
   --data "new_domain=canonical.com/juju/docs/my-charm" \
-  --data "display_contributors=False" \
   gh:canonical/platform-engineering-documentation-files.git .
 ```
 
@@ -65,19 +64,17 @@ After Copier completes, verify that the expected files were generated:
 ```bash
 ls docs/conf.py docs/Makefile docs/requirements.txt docs/.gitignore
 ls docs/_dev/
-ls docs/_templates/
 ls docs/release-notes/template/
 ls .readthedocs.yaml .copier-answers.yml
 ```
 
 ### Step 4a: Verify `_skip_if_exists` files were preserved
 
-Copier's `_skip_if_exists` mechanism protects three files from being overwritten:
-`docs/_static/js/overwrite_links.js`, `docs/_templates/header.html`, and
-`docs/redirects.txt`. Verify they're intact after Copier runs:
+Copier's `_skip_if_exists` mechanism protects two files from being overwritten:
+`docs/_static/js/overwrite_links.js` and `docs/redirects.txt`. Verify they're intact after Copier runs:
 
 ```bash
-git diff --stat docs/_static/js/overwrite_links.js docs/_templates/header.html docs/redirects.txt 2>/dev/null
+git diff --stat docs/_static/js/overwrite_links.js docs/redirects.txt 2>/dev/null
 ```
 
 If any of these files show as "modified" or "deleted" in the diff, the

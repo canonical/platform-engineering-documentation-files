@@ -35,10 +35,6 @@
       "action": "mirror"
     },
     {
-      "match": "docs/_templates/**",
-      "action": "mirror"
-    },
-    {
       "match": "docs/Makefile",
       "action": "mirror"
     },

@@ -43,12 +43,6 @@
       "description": "Commented out upstream; active here.",
       "rationale": "The template ships a _static/ directory that must be registered."
     },
-    "templates_path": {
-      "type": "uncommented",
-      "rule": "keep_active",
-      "description": "Commented out upstream; active here.",
-      "rationale": "The template ships a _templates/ directory that must be registered."
-    },
     "ogp_site_url": {
       "type": "templated_differently",
       "rule": "ignore_upstream_changes",

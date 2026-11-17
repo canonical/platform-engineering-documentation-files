@@ -68,7 +68,6 @@ If the script is unavailable, manually read `docs/conf.py` and extract each valu
 | `html_context["github_url"]` | `github_url` | |
 | `html_context["repo_default_branch"]` | `repo_default_branch` | |
 | `html_context["repo_folder"]` | `repo_folder` | |
-| `html_context["display_contributors"]` | `display_contributors` | Boolean |
 | `slug = "..."` | `rtd_slug` | URL path segment; absent in some repos, fall back to Step 4 |
 | `overwrite_links.js`: `const oldDomain = '...'` | `old_domain` | Old RTD domain to redirect from |
 | `overwrite_links.js`: `const newDomain = '...'` | `new_domain` | New canonical.com domain path |

@@ -67,7 +67,6 @@ case "$SCENARIO" in
             --data "product_tag=_static/tag.png" \
             --data "license_name=Apache-2.0" \
             --data "license_url=https://www.apache.org/licenses/LICENSE-2.0" \
-            --data "display_contributors=true" \
             --data "source_edit_link=https://github.com/example/test/edit/main/docs/" \
             --data "rtd_slug=test-project" \
             --data "llms_txt_description=Documentation for TestProject, a test project" \
@@ -90,7 +89,6 @@ required_files=(
 
 required_dirs=(
     "docs/_dev"
-    "docs/_templates"
     "docs/_static"
     "docs/release-notes/template"
 )

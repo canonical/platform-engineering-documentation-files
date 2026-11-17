@@ -100,7 +100,7 @@ Never override `conf_divergences.json`. In particular:
 
 - `ogp_site_url`, `html_baseurl`, `version`, `sitemap_filename` — leave the template's version untouched even if upstream changed them (these appear in `skipped_changes`).
 - `html_js_files` — preserve `js/overwrite_links.js` while accepting upstream additions.
-- `slug`, `html_theme_options`, `html_static_path`, `templates_path` — keep active/uncommented even though upstream comments them out.
+- `slug`, `html_theme_options`, `html_static_path` — keep active/uncommented even though upstream comments them out.
 
 If you add a **new** intentional divergence while resolving a change, record it in `conf_divergences.json` in the same PR so future syncs respect it.
 

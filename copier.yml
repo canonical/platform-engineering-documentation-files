@@ -4,7 +4,6 @@ _exclude:
   - ".sphinx-stack-version"
 _skip_if_exists: # do not overwrite the file, but include for new projects
   - "docs/redirects.txt" 
-  - "docs/_templates/header.html" 
   - "docs/_static/js/overwrite_links.js"
 
 # ── Core identity ──────────────────────────────────────────────
@@ -82,11 +81,6 @@ license_url:
   default: ""
 
 # ── Features ───────────────────────────────────────────────────
-display_contributors:
-  type: bool
-  help: Show a list of contributors on each page?
-  default: false
-
 source_edit_link:
   type: str
   help: URL for the "Edit on GitHub" link on each page. Leave empty to hide the edit button.

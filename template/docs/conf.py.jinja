@@ -79,8 +79,6 @@ html_context = {
     # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
     # Valid options: none, prev, next, both
     # "sequential_nav": "",
-    # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": {{ display_contributors }},
     # Required for feedback button
     "github_issues": "enabled",
     # Passes the top-level 'author' value to the theme
@@ -137,7 +135,8 @@ sitemap_excludes = [
 ################################
 
 html_static_path = ["_static"]
-templates_path = ["_templates"]
+# To override theme templates, add them to docs/_templates/ and uncomment the next line.
+# templates_path = ["_templates"]
 
 #############
 # Redirects #
@@ -219,7 +218,6 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinxext.opengraph",
     "sphinx_config_options",
-    "sphinx_contributor_listing",
     "sphinx_filtered_toctree",
     "sphinx_llm.txt",
     "sphinx_related_links",

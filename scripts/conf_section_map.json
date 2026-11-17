@@ -63,8 +63,7 @@
         "matrix": "matrix",
         "github_url": "github_url",
         "repo_default_branch": "repo_default_branch",
-        "repo_folder": "repo_folder",
-        "display_contributors": "display_contributors"
+        "repo_folder": "repo_folder"
       }
     },
     "html_theme_options": {
