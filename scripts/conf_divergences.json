@@ -21,7 +21,9 @@
     "html_js_files": {
       "type": "partial_divergence",
       "rule": "merge_upstream_changes_preserve_custom",
-      "custom_entries": ["js/overwrite_links.js"],
+      "custom_entries": [
+        "js/overwrite_links.js"
+      ],
       "description": "Upstream list plus our template-specific overwrite_links.js.",
       "rationale": "overwrite_links.js is a template addition for link rewriting; preserve it while accepting upstream additions."
     },
@@ -30,12 +32,6 @@
       "rule": "keep_active",
       "description": "Commented out upstream; active here inside a {% if rtd_slug %} conditional.",
       "rationale": "Required for Read the Docs-hosted downstream projects."
-    },
-    "html_theme_options": {
-      "type": "uncommented",
-      "rule": "keep_active",
-      "description": "Commented out upstream; active here inside a {% if source_edit_link %} conditional.",
-      "rationale": "Downstream projects need the edit-on-GitHub button."
     },
     "html_static_path": {
       "type": "uncommented",
@@ -54,6 +50,18 @@
       "rule": "ignore_upstream_changes",
       "description": "Upstream uses a hardcoded URL; we use a {% if rtd_slug %} conditional falling back to READTHEDOCS_CANONICAL_URL.",
       "rationale": "Same as ogp_site_url — environment-variable-based lookup is intentional."
+    },
+    "html_title": {
+      "type": "removal",
+      "rule": "ignore_upstream_changes",
+      "description": "Upstream sets html_title = project; the template omits it.",
+      "rationale": "Ulwazi derives the title from project and appends ' documentation' only when needed, which matches the Copier project semantics."
+    },
+    "html_context": {
+      "type": "partial_divergence",
+      "rule": "ignore_upstream_changes",
+      "description": "Values are templated from Copier variables; discourse is hardcoded to https://discourse.charmhub.io/; default_source_extension is set to .md; feedback depends on github_url; upstream logo_title, logo_link_URL and logo_img_URL are omitted.",
+      "rationale": "Downstream projects share one Discourse instance, are written in MyST, and use the default Ulwazi header. Review upstream html_context changes manually."
     }
   }
 }

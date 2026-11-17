@@ -46,12 +46,13 @@ def extract_conf_values(conf_path: str) -> dict:
     # ── html_context dictionary entries ────────────────────────
     html_context_targets = {
         "product_page": "product_page",
-        "product_tag": "product_tag",
-        "discourse": "discourse",
         "mattermost": "mattermost",
         "matrix": "matrix",
         "github_url": "github_url",
+        "repo_branch": "repo_default_branch",
+        # Legacy canonical-sphinx key names
         "repo_default_branch": "repo_default_branch",
+        "github_version": "repo_default_branch",
         "repo_folder": "repo_folder",
     }
 

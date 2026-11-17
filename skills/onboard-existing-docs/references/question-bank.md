@@ -26,7 +26,6 @@ and optional values.
 | `project` | `{value}` | Official project/product name |
 | `author` | `{value}` | Copyright footer author name |
 | `product_page` | `{value}` | Product website URL |
-| `discourse` | `{value}` | Discourse instance URL |
 | `mattermost` | `{value}` | Mattermost channel URL |
 | `matrix` | `{value}` | Matrix channel URL |
 | `github_url` | `{value}` | GitHub repository URL |
@@ -43,7 +42,6 @@ and optional values.
 |---|---|---|
 | `ogp_image` | `{value}` | Open Graph preview image |
 | `html_favicon` | `{value}` | Custom favicon path |
-| `product_tag` | `{value}` | Product tag image path |
 | `rtd_slug` | `{value}` | URL path segment for the canonical docs URL (from `slug` in `conf.py` or `newDomain` in `overwrite_links.js`) |
 | `old_domain` | `{value}` | Old RTD domain to redirect from |
 | `new_domain` | `{value}` | New canonical.com domain path |

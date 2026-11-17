@@ -39,10 +39,8 @@ copier copy --defaults --overwrite \
   --data "project=MyProject" \
   --data "author=Canonical Ltd." \
   --data "product_page=charmhub.io/my-charm" \
-  --data "discourse=https://discourse.charmhub.io" \
   --data "matrix=https://matrix.to/#/#my-channel:ubuntu.com" \
   --data "github_url=https://github.com/canonical/my-repo" \
-  --data "source_edit_link=https://github.com/canonical/my-repo" \
   --data "docs_host=canonical.com" \
   --data "rtd_slug=juju/docs/my-charm" \
   --data "old_domain=canonical-my-charm.readthedocs-hosted.com" \
@@ -52,7 +50,7 @@ copier copy --defaults --overwrite \
 
 The example above shows the full set typically needed for a legacy Juju charm
 repo. Include a `--data` flag for every value that differs from the template
-default (in practice this almost always includes `source_edit_link`, `rtd_slug`,
+default (in practice this almost always includes `github_url`, `rtd_slug`,
 `docs_host`, `old_domain`, and `new_domain`, which the shorter examples omit).
 
 Only include `--data` flags for non-default values. Omit flags for variables where the default is acceptable.

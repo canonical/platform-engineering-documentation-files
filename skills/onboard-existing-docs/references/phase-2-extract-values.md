@@ -61,12 +61,10 @@ If the script is unavailable, manually read `docs/conf.py` and extract each valu
 | `ogp_image = "..."` | `ogp_image` | |
 | `html_favicon = "..."` | `html_favicon` | May be absent |
 | `html_context["product_page"]` | `product_page` | |
-| `html_context["product_tag"]` | `product_tag` | May be absent |
-| `html_context["discourse"]` | `discourse` | |
 | `html_context["mattermost"]` | `mattermost` | |
 | `html_context["matrix"]` | `matrix` | |
 | `html_context["github_url"]` | `github_url` | |
-| `html_context["repo_default_branch"]` | `repo_default_branch` | |
+| `html_context["repo_branch"]` | `repo_default_branch` | Older repos use `repo_default_branch` or `github_version` |
 | `html_context["repo_folder"]` | `repo_folder` | |
 | `slug = "..."` | `rtd_slug` | URL path segment; absent in some repos, fall back to Step 4 |
 | `overwrite_links.js`: `const oldDomain = '...'` | `old_domain` | Old RTD domain to redirect from |
