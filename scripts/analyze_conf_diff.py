@@ -5,7 +5,8 @@ Produces a structured JSON report describing what changed upstream, where each
 change maps into ``template/docs/conf.py.jinja``, whether the change collides
 with an intentional divergence, and any ripple effects on ``requirements.txt``
 or ``copier.yml``. The report is designed to be consumed by an LLM agent (see
-``skills/update-conf-py/SKILL.md``) that applies the changes to the template.
+``.github/skills/update-conf-py/SKILL.md``) that applies the changes to the
+template.
 
 The script itself performs only deterministic work: fetching, AST parsing,
 structural diffing, divergence resolution, and ripple checks. Judgment calls

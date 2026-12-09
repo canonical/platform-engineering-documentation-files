@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_SKILL_PATH = "skills/update-conf-py/SKILL.md"
+DEFAULT_SKILL_PATH = ".github/skills/update-conf-py/SKILL.md"
 SUMMARY_OUTPUT_PATH = "/tmp/agent-summary.md"
 
 
