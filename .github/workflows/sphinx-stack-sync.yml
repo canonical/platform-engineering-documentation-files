@@ -144,6 +144,11 @@ jobs:
           ref: chore/sync-sphinx-stack-${{ needs.sync.outputs.new_version }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Configure Git for agent commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
@@ -193,14 +198,14 @@ jobs:
           copilot -p "$(cat /tmp/prompt.txt)" \
             --no-ask-user \
             --model auto \
-            --allow-tool='read,write,shell(bash tests/test_build.sh:*)
+            --allow-tool='read,write,shell(bash tests/test_build.sh:*)'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit and push agent changes
         if: steps.agent.outcome == 'success'
         run: |
-          git add -A -- template/ copier.yml scripts/ skills/
+          git add -A -- template/ copier.yml scripts/ skills/ .github/skills/
           if git diff --cached --quiet; then
             echo "Agent made no changes to commit."
           else

@@ -35,7 +35,7 @@ where the report asks for it.
 This skill runs after `scripts/analyze_conf_diff.py` produces a JSON analysis
 report comparing two upstream `canonical/sphinx-stack` `conf.py` versions. It is
 invoked from the `analyze-conf-py` job in
-[`.github/workflows/sphinx-stack-sync.yml`](../../.github/workflows/sphinx-stack-sync.yml)
+[`.github/workflows/sphinx-stack-sync.yml`](../../workflows/sphinx-stack-sync.yml)
 after the verbatim-sync PR has been created.
 
 You **propose** changes; a human **reviews and merges**. Never assume your edits
@@ -46,9 +46,9 @@ are final.
 | Input | Source | Description |
 |---|---|---|
 | Analysis report | `analysis.json` from `analyze_conf_diff.py` | Structured list of upstream changes |
-| Template | [`template/docs/conf.py.jinja`](../../template/docs/conf.py.jinja) | The file you edit |
-| Section map | [`scripts/conf_section_map.json`](../../scripts/conf_section_map.json) | Where each config key lives in the template |
-| Divergence manifest | [`scripts/conf_divergences.json`](../../scripts/conf_divergences.json) | Intentional differences from upstream |
+| Template | [`template/docs/conf.py.jinja`](../../../template/docs/conf.py.jinja) | The file you edit |
+| Section map | [`scripts/conf_section_map.json`](../../../scripts/conf_section_map.json) | Where each config key lives in the template |
+| Divergence manifest | [`scripts/conf_divergences.json`](../../../scripts/conf_divergences.json) | Intentional differences from upstream |
 
 ## Report structure
 
@@ -79,7 +79,7 @@ Use `jinja_location.line_anchor` to find the target in `template/docs/conf.py.ji
 |---|---|
 | `append_to_list` | Add each item in `added` to the list at the anchor. Preserve existing ordering and any `preserve_entries` in place. |
 | `remove_from_list` | Remove each item in `removed` from the list at the anchor. Never remove an item listed in `preserve_entries`. |
-| `update_value` | Replace the literal value at the anchor with `new_value`. For a `copier_variable` location, do **not** hardcode the value — update the `default` in [`copier.yml`](../../copier.yml) instead (see ripple checks). |
+| `update_value` | Replace the literal value at the anchor with `new_value`. For a `copier_variable` location, do **not** hardcode the value — update the `default` in [`copier.yml`](../../../copier.yml) instead (see ripple checks). |
 | `add_import` | Add the import near the top of the file with the other imports. |
 | `review_removal` | Do not delete outright. Treat as `needs_llm` and reason about intent (Step 3). |
 
@@ -98,9 +98,9 @@ For `needs_llm: true` changes:
 
 Never override `conf_divergences.json`. In particular:
 
-- `ogp_site_url`, `html_baseurl`, `version`, `sitemap_filename` — leave the template's version untouched even if upstream changed them (these appear in `skipped_changes`).
+- `ogp_site_url`, `html_baseurl`, `version`, `sitemap_filename`, `html_title`, `html_context` — leave the template's version untouched even if upstream changed them (these appear in `skipped_changes`).
 - `html_js_files` — preserve `js/overwrite_links.js` while accepting upstream additions.
-- `slug`, `html_theme_options`, `html_static_path`, `templates_path` — keep active/uncommented even though upstream comments them out.
+- `slug`, `html_static_path` — keep active/uncommented even though upstream comments them out.
 
 If you add a **new** intentional divergence while resolving a change, record it in `conf_divergences.json` in the same PR so future syncs respect it.
 

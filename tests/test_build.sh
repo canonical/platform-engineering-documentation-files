@@ -56,7 +56,6 @@ case "$SCENARIO" in
         copier copy --defaults --overwrite --quiet \
             "${COMMON_DATA[@]}" \
             --data "product_page=example.com" \
-            --data "discourse=https://discourse.example.com" \
             --data "mattermost=https://chat.example.com" \
             --data "matrix=https://matrix.example.com" \
             --data "github_url=https://github.com/example/test" \
@@ -64,11 +63,8 @@ case "$SCENARIO" in
             --data "repo_folder=/docs/" \
             --data "ogp_image=https://example.com/ogp.png" \
             --data "html_favicon=_static/favicon.png" \
-            --data "product_tag=_static/tag.png" \
             --data "license_name=Apache-2.0" \
             --data "license_url=https://www.apache.org/licenses/LICENSE-2.0" \
-            --data "display_contributors=true" \
-            --data "source_edit_link=https://github.com/example/test/edit/main/docs/" \
             --data "rtd_slug=test-project" \
             --data "llms_txt_description=Documentation for TestProject, a test project" \
             "$REPO_ROOT" "$TMPDIR"
@@ -90,7 +86,6 @@ required_files=(
 
 required_dirs=(
     "docs/_dev"
-    "docs/_templates"
     "docs/_static"
     "docs/release-notes/template"
 )
@@ -169,8 +164,9 @@ assert_grep() {
 
 # Core generated files
 assert_file "$BUILD_DIR/llms.txt" "sphinx-llm generated llms.txt"
+assert_file "$BUILD_DIR/llms-full.txt" "sphinx-llm generated llms-full.txt"
 assert_file "$BUILD_DIR/doc-sitemap.xml" "sphinx-sitemap generated doc-sitemap.xml"
-assert_file "$BUILD_DIR/404/index.html" "sphinx-notfound-page generated 404 page"
+assert_file "$BUILD_DIR/404/index.html" "Ulwazi generated 404 page"
 assert_file "$BUILD_DIR/old-reference/index.html" "rediraffe generated redirect page"
 
 # Sitemap references the built pages
@@ -179,6 +175,12 @@ assert_grep "reference" "$BUILD_DIR/doc-sitemap.xml" "sitemap includes the refer
 # Mermaid diagrams rendered on the extensions page
 assert_grep "mermaid" "$BUILD_DIR/extensions/index.html" "mermaid diagram rendered"
 assert_grep "C4Context" "$BUILD_DIR/extensions/index.html" "C4Context mermaid diagram rendered"
+
+# Ulwazi theme and html_context values
+assert_grep "discourse.charmhub.io" "$BUILD_DIR/index.html" "Discourse link rendered"
+if [[ "$SCENARIO" == "full" ]]; then
+    assert_grep "github.com/example/test/edit/main/docs/index.md" "$BUILD_DIR/index.html" "edit link rendered"
+fi
 
 # OpenGraph metadata injected into the page head
 assert_grep 'property="og:' "$BUILD_DIR/index.html" "sphinxext-opengraph injected og: meta tags"
@@ -189,7 +191,6 @@ assert_grep "sd-card" "$EXT_PAGE" "sphinx-design card rendered"
 assert_grep "sphinx-tabs" "$EXT_PAGE" "sphinx-tabs rendered"
 assert_grep "terminal" "$EXT_PAGE" "sphinx-terminal rendered"
 assert_grep "youtube_link" "$EXT_PAGE" "sphinx-youtube-links rendered"
-assert_grep "relatedlinks" "$EXT_PAGE" "sphinx-related-links rendered"
 
 echo ""
 

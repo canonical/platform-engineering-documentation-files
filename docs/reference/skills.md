@@ -36,4 +36,4 @@ while respecting intentional divergences. It is invoked from the `analyze-conf-p
 - The divergence manifest (`scripts/conf_divergences.json`) and section map
   (`scripts/conf_section_map.json`) are available and up to date.
 
-See also: [`skills/update-conf-py/SKILL.md`](../../skills/update-conf-py/SKILL.md)
+See also: [`.github/skills/update-conf-py/SKILL.md`](../../.github/skills/update-conf-py/SKILL.md)

@@ -38,17 +38,12 @@ defaults:
 # Pre-place overwrite_links.js to the new template path
 test -f docs/.sphinx/_static/js/overwrite_links.js && \
   cp docs/.sphinx/_static/js/overwrite_links.js docs/_static/js/overwrite_links.js
-
-# Pre-place header.html to the new template path
-test -f docs/.sphinx/_templates/header.html && \
-  cp docs/.sphinx/_templates/header.html docs/_templates/header.html
 ```
 
-If the target directories (`docs/_static/js/`, `docs/_templates/`) don't exist yet,
-create them first:
+If the target directory (`docs/_static/js/`) doesn't exist yet, create it first:
 
 ```bash
-mkdir -p docs/_static/js docs/_templates
+mkdir -p docs/_static/js
 ```
 
 If pre-placement isn't possible (e.g., the target path doesn't exist and can't be
@@ -56,9 +51,8 @@ created), skip this step. Fall back to restoring these files from the backup in
 Phase 6.
 
 > **Layout note:** Not every legacy repo keeps these files under `.sphinx/`. Many
-> already have `overwrite_links.js` at `docs/_static/js/` and `header.html` at
-> `docs/_templates/` (the new paths). When that's the case, the `test -f
-> docs/.sphinx/...` checks above simply no-op and Copier's `_skip_if_exists`
+> already have `overwrite_links.js` at `docs/_static/js/` (the new path). When
+> that's the case, the `test -f docs/.sphinx/...` check above simply no-ops and Copier's `_skip_if_exists`
 > preserves the in-place files automatically — nothing to pre-place. Only the
 > `.sphinx/`-nested variant needs this step.
 

@@ -24,11 +24,6 @@
       "line_anchor": "version = f\"{os.environ.get('READTHEDOCS_VERSION', 'local')}\"",
       "type": "hardcoded"
     },
-    "html_title": {
-      "jinja_section": "Project information",
-      "line_anchor": "html_title = project + \" documentation\"",
-      "type": "hardcoded"
-    },
     "ogp_site_url": {
       "jinja_section": "Project information",
       "line_anchor": "ogp_site_url =",
@@ -51,27 +46,23 @@
       "type": "jinja_conditional",
       "copier_key": "html_favicon"
     },
+    "html_theme": {
+      "jinja_section": "Project information",
+      "line_anchor": "html_theme = \"ulwazi\"",
+      "type": "hardcoded"
+    },
     "html_context": {
       "jinja_section": "Project information",
       "line_anchor": "html_context = {",
       "type": "dict",
       "copier_mapping": {
         "product_page": "product_page",
-        "product_tag": "product_tag",
-        "discourse": "discourse",
         "mattermost": "mattermost",
         "matrix": "matrix",
         "github_url": "github_url",
-        "repo_default_branch": "repo_default_branch",
-        "repo_folder": "repo_folder",
-        "display_contributors": "display_contributors"
+        "repo_branch": "repo_default_branch",
+        "repo_folder": "repo_folder"
       }
-    },
-    "html_theme_options": {
-      "jinja_section": "Project information",
-      "line_anchor": "html_theme_options = {",
-      "type": "jinja_conditional",
-      "copier_key": "source_edit_link"
     },
     "slug": {
       "jinja_section": "Project information",
@@ -130,6 +121,11 @@
       "type": "copier_variable",
       "copier_key": "llms_txt_description"
     },
+    "llms_txt_full_build": {
+      "jinja_section": "sphinx-llm configuration",
+      "line_anchor": "llms_txt_full_build = True",
+      "type": "hardcoded"
+    },
     "markdown_http_base": {
       "jinja_section": "sphinx-llm configuration",
       "line_anchor": "markdown_http_base = html_baseurl",
@@ -175,6 +171,11 @@
       "jinja_section": "Configuration extras",
       "line_anchor": "html_js_files = [",
       "type": "list"
+    },
+    "set_modern_pdf_config": {
+      "jinja_section": "Configuration extras",
+      "line_anchor": "set_modern_pdf_config = True",
+      "type": "hardcoded"
     },
     "rst_prolog": {
       "jinja_section": "Configuration extras",

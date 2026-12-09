@@ -185,30 +185,32 @@ for each **local** path that was replaced by a template-provided remote URL:
 
 **Keep any asset that is still referenced.** Files the template still points at
 locally — most commonly `docs/_static/js/overwrite_links.js` — as well as assets
-used by `header.html` / `footer.html` or by content pages must **not** be removed.
+used by a kept custom `header.html` or by content pages must **not** be removed.
 Typical orphans to remove for a legacy `.sphinx/` migration are
 `docs/_static/cookie-banner.css` and `docs/_static/js/bundle.js`.
 
 ### Step 2b: Evaluate `header.html` customization
 
-If `header_override` is `true` (from Phase 1), the downstream `header.html`
-differs from the template version. `_skip_if_exists` preserved the downstream
-file during Copier generation, so it is already in place.
+If `header_override` is `true` (from Phase 1), the downstream repo had its own
+`header.html`. The template no longer ships one, so by default the theme's
+header is used and the downstream file is dropped.
 
-Diff the downstream version against the template:
+Most header customizations (logo, product page, community links) map to
+`html_context` values in `docs/conf.py`. Only keep a custom header when the
+project needs something the theme can't express, such as extra navigation
+dropdowns.
 
-```bash
-diff /tmp/docs-backup/docs/_templates/header.html \
-     <template-repo>/template/docs/_templates/header.html
-```
+- **Interactive mode**: Show the user the backed-up header
+  (`/tmp/docs-backup/docs/_templates/header.html` or the legacy `.sphinx/` path)
+  and ask: "This project had a custom `header.html`. Drop it and use the theme
+  header, or keep a custom header?"
+- **Autopilot mode** (cannot ask the user): Drop the downstream `header.html`.
+  Add a row for `docs/_templates/header.html` to the PR description under
+  `## For reviewers` → High priority tier, including the removed content, so a
+  human can decide whether to restore it.
 
-- **Interactive mode**: Present the diff to the user and ask:
-  "The downstream `header.html` has customizations. Keep the downstream version
-  or update to the template version?"
-- **Autopilot mode** (cannot ask the user): Preserve the downstream
-  `header.html` (no action needed — `_skip_if_exists` already kept it). Add the
-  diff to the PR description under `## For reviewers` → High priority tier as a
-  new row for `docs/_templates/header.html` so a human can decide.
+To keep a custom header, place it where the theme looks for header overrides
+and uncomment `templates_path = ["_templates"]` in `docs/conf.py`.
 
 ### Step 3: Re-apply `Makefile` customizations
 

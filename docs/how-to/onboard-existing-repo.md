@@ -34,7 +34,7 @@ Pay special attention to:
 
 - `project`, `author`, `copyright`
 - All entries in `html_context` (product page, Discourse, Mattermost,
-  Matrix, GitHub URL, branch, folder, product tag, contributors)
+  Matrix, GitHub URL, branch, folder, product tag)
 - `ogp_image`, `html_favicon`
 - Any custom Sphinx extensions or configuration not covered by the template
 
