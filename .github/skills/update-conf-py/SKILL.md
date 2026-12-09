@@ -35,7 +35,7 @@ where the report asks for it.
 This skill runs after `scripts/analyze_conf_diff.py` produces a JSON analysis
 report comparing two upstream `canonical/sphinx-stack` `conf.py` versions. It is
 invoked from the `analyze-conf-py` job in
-[`.github/workflows/sphinx-stack-sync.yml`](../../.github/workflows/sphinx-stack-sync.yml)
+[`.github/workflows/sphinx-stack-sync.yml`](../../workflows/sphinx-stack-sync.yml)
 after the verbatim-sync PR has been created.
 
 You **propose** changes; a human **reviews and merges**. Never assume your edits
@@ -46,9 +46,9 @@ are final.
 | Input | Source | Description |
 |---|---|---|
 | Analysis report | `analysis.json` from `analyze_conf_diff.py` | Structured list of upstream changes |
-| Template | [`template/docs/conf.py.jinja`](../../template/docs/conf.py.jinja) | The file you edit |
-| Section map | [`scripts/conf_section_map.json`](../../scripts/conf_section_map.json) | Where each config key lives in the template |
-| Divergence manifest | [`scripts/conf_divergences.json`](../../scripts/conf_divergences.json) | Intentional differences from upstream |
+| Template | [`template/docs/conf.py.jinja`](../../../template/docs/conf.py.jinja) | The file you edit |
+| Section map | [`scripts/conf_section_map.json`](../../../scripts/conf_section_map.json) | Where each config key lives in the template |
+| Divergence manifest | [`scripts/conf_divergences.json`](../../../scripts/conf_divergences.json) | Intentional differences from upstream |
 
 ## Report structure
 
@@ -79,7 +79,7 @@ Use `jinja_location.line_anchor` to find the target in `template/docs/conf.py.ji
 |---|---|
 | `append_to_list` | Add each item in `added` to the list at the anchor. Preserve existing ordering and any `preserve_entries` in place. |
 | `remove_from_list` | Remove each item in `removed` from the list at the anchor. Never remove an item listed in `preserve_entries`. |
-| `update_value` | Replace the literal value at the anchor with `new_value`. For a `copier_variable` location, do **not** hardcode the value — update the `default` in [`copier.yml`](../../copier.yml) instead (see ripple checks). |
+| `update_value` | Replace the literal value at the anchor with `new_value`. For a `copier_variable` location, do **not** hardcode the value — update the `default` in [`copier.yml`](../../../copier.yml) instead (see ripple checks). |
 | `add_import` | Add the import near the top of the file with the other imports. |
 | `review_removal` | Do not delete outright. Treat as `needs_llm` and reason about intent (Step 3). |
 
