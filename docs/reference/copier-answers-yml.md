@@ -17,10 +17,9 @@ repository's `.copier-answers.yml`.
 | Variable | Type | Default | Help | Used in |
 |---|---|---|---|---|
 | `product_page` | `str` | `""` | Product website URL without the `https://` prefix (for example, `ubuntu.com/lxd`). Leave empty if none. | `docs/conf.py` |
-| `discourse` | `str` | `""` | Your Discourse instance URL. Leave empty if none. | `docs/conf.py` |
 | `mattermost` | `str` | `""` | Your Mattermost channel URL. Leave empty if none. | `docs/conf.py` |
 | `matrix` | `str` | `""` | Your Matrix channel URL. Leave empty if none. | `docs/conf.py` |
-| `github_url` | `str` | `""` | GitHub repository URL for "Edit on GitHub" links and issue reporting. Leave empty to disable. | `docs/conf.py` |
+| `github_url` | `str` | `""` | GitHub repository URL for "Edit on GitHub" links and issue reporting. Leave empty to hide the feedback button and edit links. | `docs/conf.py` |
 | `repo_default_branch` | `str` | `"main"` | Default branch name of your repository | `docs/conf.py` |
 | `repo_folder` | `str` | `"/docs/"` | Path to the docs folder within your repository | `docs/conf.py` |
 
@@ -30,7 +29,6 @@ repository's `.copier-answers.yml`.
 |---|---|---|---|---|
 | `ogp_image` | `str` | `"https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"` | URL for the social preview (Open Graph) image | `docs/conf.py` |
 | `html_favicon` | `str` | `""` | Path to a custom favicon (for example, `_static/favicon.png`). Leave empty to use the default. | `docs/conf.py` |
-| `product_tag` | `str` | `""` | Path to the product tag image shown in the page header (for example, `_static/tag.png`). Leave empty to skip. | `docs/conf.py` |
 
 ## License
 
@@ -43,8 +41,6 @@ repository's `.copier-answers.yml`.
 
 | Variable | Type | Default | Help | Used in |
 |---|---|---|---|---|
-| `display_contributors` | `bool` | `false` | Show a list of contributors on each page? | `docs/conf.py` |
-| `source_edit_link` | `str` | `""` | URL for the "Edit on GitHub" link on each page. Leave empty to hide the edit button. | `docs/conf.py` |
 | `llms_txt_description` | `str` | `""` | Short description for `llms.txt` | `docs/conf.py` |
 | `linkcheck_timeout` | `int` | `30` | Seconds to wait for each link check request. Lower = faster, higher = fewer timeouts. | `docs/conf.py` |
 

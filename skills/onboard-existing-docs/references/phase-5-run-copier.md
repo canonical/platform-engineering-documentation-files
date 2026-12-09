@@ -39,21 +39,18 @@ copier copy --defaults --overwrite \
   --data "project=MyProject" \
   --data "author=Canonical Ltd." \
   --data "product_page=charmhub.io/my-charm" \
-  --data "discourse=https://discourse.charmhub.io" \
   --data "matrix=https://matrix.to/#/#my-channel:ubuntu.com" \
   --data "github_url=https://github.com/canonical/my-repo" \
-  --data "source_edit_link=https://github.com/canonical/my-repo" \
   --data "docs_host=canonical.com" \
   --data "rtd_slug=juju/docs/my-charm" \
   --data "old_domain=canonical-my-charm.readthedocs-hosted.com" \
   --data "new_domain=canonical.com/juju/docs/my-charm" \
-  --data "display_contributors=False" \
   gh:canonical/platform-engineering-documentation-files.git .
 ```
 
 The example above shows the full set typically needed for a legacy Juju charm
 repo. Include a `--data` flag for every value that differs from the template
-default (in practice this almost always includes `source_edit_link`, `rtd_slug`,
+default (in practice this almost always includes `github_url`, `rtd_slug`,
 `docs_host`, `old_domain`, and `new_domain`, which the shorter examples omit).
 
 Only include `--data` flags for non-default values. Omit flags for variables where the default is acceptable.
@@ -65,19 +62,17 @@ After Copier completes, verify that the expected files were generated:
 ```bash
 ls docs/conf.py docs/Makefile docs/requirements.txt docs/.gitignore
 ls docs/_dev/
-ls docs/_templates/
 ls docs/release-notes/template/
 ls .readthedocs.yaml .copier-answers.yml
 ```
 
 ### Step 4a: Verify `_skip_if_exists` files were preserved
 
-Copier's `_skip_if_exists` mechanism protects three files from being overwritten:
-`docs/_static/js/overwrite_links.js`, `docs/_templates/header.html`, and
-`docs/redirects.txt`. Verify they're intact after Copier runs:
+Copier's `_skip_if_exists` mechanism protects two files from being overwritten:
+`docs/_static/js/overwrite_links.js` and `docs/redirects.txt`. Verify they're intact after Copier runs:
 
 ```bash
-git diff --stat docs/_static/js/overwrite_links.js docs/_templates/header.html docs/redirects.txt 2>/dev/null
+git diff --stat docs/_static/js/overwrite_links.js docs/redirects.txt 2>/dev/null
 ```
 
 If any of these files show as "modified" or "deleted" in the diff, the

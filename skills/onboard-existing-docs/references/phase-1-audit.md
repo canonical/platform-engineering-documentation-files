@@ -69,7 +69,6 @@ The template generates these files in the downstream repo:
 | `requirements.txt` | `docs/requirements.txt` |
 | `.gitignore` | `docs/.gitignore` |
 | `_dev/*` | `docs/_dev/*` |
-| `_templates/*` | `docs/_templates/*` |
 | `release-notes/template/*` | `docs/release-notes/template/*` |
 | `.readthedocs.yaml` | `.readthedocs.yaml` |
 | `{{ _copier_conf.answers_file }}.jinja` | `.copier-answers.yml` |
@@ -90,7 +89,6 @@ The template's `copier.yml` defines `_skip_if_exists` for certain files. These
 will **not** be overwritten by Copier even if they exist downstream:
 
 - `docs/redirects.txt`
-- `docs/_templates/header.html`
 - `docs/_static/js/overwrite_links.js`
 
 Do **not** add these to `overlapping_files`. Flag them in the audit report as
@@ -133,18 +131,17 @@ generated file.
 
 #### `header.html`: check for downstream customization
 
-`docs/_templates/header.html` is protected by `_skip_if_exists`, but the
-downstream version may contain customizations that differ from the template.
-Detect this so Phase 6 can evaluate whether to keep or update it:
+The template no longer ships `header.html` or `footer.html`; the theme provides
+the page header and footer. Check whether the downstream repo has its own
+`header.html`, either at `docs/_templates/` or in a legacy `docs/.sphinx/_templates/`:
 
 ```bash
-diff docs/_templates/header.html \
-     <template-repo>/template/docs/_templates/header.html \
-  >/dev/null 2>&1 && echo "header.html: identical" || echo "header.html: DIFFERS (preserve downstream)"
+ls docs/_templates/header.html docs/.sphinx/_templates/header.html 2>/dev/null
 ```
 
-If the downstream `header.html` differs from the template, set
-`header_override = true`. Otherwise set `header_override = false`.
+If a downstream `header.html` exists, set `header_override = true` so Phase 6
+can decide whether the project still needs a custom header. Otherwise set
+`header_override = false`. A downstream `footer.html` is not carried forward.
 
 ### Step 3: Identify overlapping files
 
@@ -167,5 +164,5 @@ Carry forward:
 - `content_files` — list of documentation content files to preserve
 - `release_notes_overrides` — customized or format-mismatched release-notes
   template files to preserve/restore (empty if none)
-- `header_override` — `true` if downstream `header.html` differs from the
-  template, `false` otherwise
+- `header_override` — `true` if the downstream repo has its own `header.html`,
+  `false` otherwise

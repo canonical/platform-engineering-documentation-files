@@ -4,7 +4,6 @@ _exclude:
   - ".sphinx-stack-version"
 _skip_if_exists: # do not overwrite the file, but include for new projects
   - "docs/redirects.txt" 
-  - "docs/_templates/header.html" 
   - "docs/_static/js/overwrite_links.js"
 
 # ── Core identity ──────────────────────────────────────────────
@@ -24,11 +23,6 @@ product_page:
   help: Product website URL without the 'https://' prefix (e.g., 'ubuntu.com/lxd'). Leave empty if none.
   default: ""
 
-discourse:
-  type: str
-  help: Your Discourse instance URL. Leave empty if none.
-  default: ""
-
 mattermost:
   type: str
   help: Your Mattermost channel URL. Leave empty if none.
@@ -41,7 +35,7 @@ matrix:
 
 github_url:
   type: str
-  help: GitHub repository URL for "Edit on GitHub" links and issue reporting. Leave empty if none.
+  help: GitHub repository URL for "Edit on GitHub" links and issue reporting. Leave empty to hide the feedback button and edit links.
   default: ""
 
 repo_default_branch:
@@ -65,11 +59,6 @@ html_favicon:
   help: Path to a custom favicon (e.g., '_static/favicon.png'). Leave empty to use the default.
   default: ""
 
-product_tag:
-  type: str
-  help: Path to the product tag image shown in the page header (e.g., '_static/tag.png'). Leave empty to skip.
-  default: ""
-
 # ── License ────────────────────────────────────────────────────
 license_name:
   type: str
@@ -79,17 +68,6 @@ license_name:
 license_url:
   type: str
   help: Direct URL to your project's license statement
-  default: ""
-
-# ── Features ───────────────────────────────────────────────────
-display_contributors:
-  type: bool
-  help: Show a list of contributors on each page?
-  default: false
-
-source_edit_link:
-  type: str
-  help: URL for the "Edit on GitHub" link on each page. Leave empty to hide the edit button.
   default: ""
 
 # ── Read the Docs ──────────────────────────────────────────────

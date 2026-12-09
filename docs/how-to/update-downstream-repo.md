@@ -105,10 +105,10 @@ on the pull request branch before merging it.
 
 If you need to change a project-specific value, pass the new value
 in `copier update` using the `--data` flag. For example, update
-the `discourse` value using:
+the `mattermost` value using:
 
 ```
-copier update --data discourse="https://discourse.example.com"
+copier update --data mattermost="https://chat.example.com"
 ```
 
 Or run `copier update` with no arguments and re-answer the questionnaire;
