@@ -33,3 +33,6 @@ sphinxcontrib-mermaid==2.1.1
 
 # Vale dependencies
 vale==3.22.0.0
+
+# Added from sphinx-stack 3.0
+rst2html
