@@ -60,10 +60,12 @@ Instructions:
 5. Never modify `tests/`, `tox.ini`, `.github/workflows/`, or `copier.yml`'s
    test-only questions to make a command succeed or to get past a denial.
    Changes outside `template/`, `copier.yml`, `scripts/conf_divergences.json`,
-   `scripts/extract_conf_values.py`, and `skills/onboard-existing-docs/` are
-   rejected by the workflow and the whole commit is then discarded.
-   `scripts/conf_section_map.json` is read-only: propose a mapping change under
-   "Requires human decision" rather than editing it.
+   `scripts/conf_section_map.json`, `scripts/extract_conf_values.py`, and
+   `skills/onboard-existing-docs/` are rejected by the workflow and the whole
+   commit is then discarded. You may add or correct section map entries so future
+   syncs place a key automatically, but every such edit must be listed under
+   "Requires human decision", and `line_anchor` must appear exactly once in the
+   template.
 6. If an edit needs verification you cannot perform, or an instruction in the
    skill conflicts with these limits, say so under "Requires human decision" in
    your summary instead of working around it.

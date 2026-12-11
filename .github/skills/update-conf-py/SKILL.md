@@ -108,7 +108,7 @@ For `needs_llm: true` changes:
   - If it is universal, add it verbatim to the section named in `jinja_location.section` (or a sensible new section).
 - **`dict_entry_changed`** on `html_context` — Map added/changed keys through `conf_section_map.json`'s `html_context.copier_mapping`. Keys in the mapping become Copier-templated entries; unmapped keys are added as literals. Never touch keys that back existing Copier variables.
 - **`extensions` additions with `ripple_checks.extensions_missing_from_requirements`** — The extension has no matching line in `requirements.txt`. Add the extension to the template's `extensions` list AND add the correct pip package to `template/docs/requirements.txt` (the module name is not always the pip name, e.g. `sphinx_tabs.tabs` → `sphinx-tabs`).
-- **`jinja_location: null`** — The script could not place the change. Read the template, decide the correct section, and place it. If genuinely unclear, leave it out and flag it for the human.
+- **`jinja_location: null`** — The script could not place the change. Read the template, decide the correct section, and place it. If you add a section map entry so future syncs place this key automatically, flag the map edit (Step 5). If genuinely unclear, leave it out and flag it for the human.
 
 ### Step 4: Honor divergences
 
@@ -130,6 +130,7 @@ For every applied change, verify the coupled files:
 | `copier_variable` default changed | `copier.yml` `default:` |
 | New config key that could vary per project | `copier.yml` (new variable?) and `scripts/extract_conf_values.py` `uncovered_targets` |
 | New list/section referenced by onboarding | `skills/onboard-existing-docs/references/phase-6-reapply-customizations.md` |
+| Config key with no section map entry, or one whose `line_anchor` no longer matches | `scripts/conf_section_map.json` (add or correct the entry, then flag it) |
 
 ### Step 6: Self-check what you can
 
@@ -188,11 +189,13 @@ Compared upstream conf.py: {old_version} → {new_version}
   `.github/workflows/`, or `copier.yml`'s test-only questions — to make a command
   succeed or to get past a permission denial. The workflow rejects any change
   outside `template/`, `copier.yml`, `scripts/conf_divergences.json`,
-  `scripts/extract_conf_values.py`, and `skills/onboard-existing-docs/`, and
-  the whole commit is then discarded.
-  `scripts/conf_section_map.json` is read-only input: a mapping change alters how
-  every future sync is applied, so propose it under **Requires human decision**
-  instead of editing it.
+  `scripts/conf_section_map.json`, `scripts/extract_conf_values.py`, and
+  `skills/onboard-existing-docs/`, and the whole commit is then discarded.
+- **Any edit to `scripts/conf_section_map.json` must be called out** under
+  **Requires human decision**, naming the keys you added or corrected. The map is
+  what every future sync uses to place changes, so a wrong entry silently
+  misplaces later work. `line_anchor` must be a substring that appears exactly
+  once in the template — check before you write it.
 - **Never work around a denied permission.** If you are denied a tool, stop and
   report what you needed and why. A workaround is a silent failure the reviewer
   cannot see.

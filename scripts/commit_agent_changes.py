@@ -51,6 +51,7 @@ DEFAULT_ALLOWED_PATHS = (
     "template/",
     "copier.yml",
     "scripts/conf_divergences.json",
+    "scripts/conf_section_map.json",
     "scripts/extract_conf_values.py",
     "skills/onboard-existing-docs/",
 )
