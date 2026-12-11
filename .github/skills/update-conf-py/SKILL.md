@@ -13,7 +13,7 @@ license: Apache-2.0
 metadata:
   author: Canonical/platform-engineering
   summary: Apply upstream sphinx-stack conf.py changes to the templated conf.py.jinja
-  version: "1.0.0"
+  version: "1.1.0"
   tags:
     - canonical
     - platform-engineering
@@ -59,6 +59,22 @@ The report has three top-level keys:
 - `skipped_changes` — changes suppressed by the divergence manifest. **Do not apply these.** List them in the PR summary for human awareness only.
 
 Each change object carries: `type`, `key`, value fields (`added`/`removed`/`old_value`/`new_value`/`changed`), `jinja_location`, optional `ripple_checks`, optional `divergence`, `confidence`, `suggested_action`, and `needs_llm`.
+
+## How this skill is run
+
+This skill normally runs **unattended**, inside the `analyze-conf-py` job of
+[`sphinx-stack-sync.yml`](../../workflows/sphinx-stack-sync.yml), as
+`copilot -p --no-ask-user`. Three consequences follow:
+
+- **Nobody can answer a prompt.** The job runs with `--allow-tool='read,write'`
+  only, so no shell command is permitted. A tool call that would ask for
+  approval is denied outright. That is expected, not a failure to route around.
+- **You do not build or test.** CI validates your changes: the `test` workflow
+  runs `lint`, `unit`, and `tests/test_build.sh` in both the `minimal` and `full`
+  scenarios on the sync pull request. Record anything you could not verify under
+  **Requires human decision** and let CI be the gate.
+- **You do not commit.** The workflow publishes your edits as a verified commit
+  through the GitHub API after the run. Writing to tracked files is enough.
 
 ## Procedure
 
@@ -115,20 +131,28 @@ For every applied change, verify the coupled files:
 | New config key that could vary per project | `copier.yml` (new variable?) and `scripts/extract_conf_values.py` `uncovered_targets` |
 | New list/section referenced by onboarding | `skills/onboard-existing-docs/references/phase-6-reapply-customizations.md` |
 
-### Step 6: Validate
+### Step 6: Self-check what you can
 
-Run the template build to confirm the edits generate valid output:
+You have no shell access, so you cannot run the template build. Instead, re-read
+each file you edited and confirm:
 
-```bash
-bash tests/test_build.sh full
-bash tests/test_build.sh minimal
-```
+- The template still parses as valid Jinja and the edited sections keep their
+  original indentation and trailing commas.
+- No `preserve_entries` were dropped and nothing from `skipped_changes` was
+  applied.
+- Every coupled file from the Step 5 table that needed a change was changed.
 
-Both must pass before the PR is considered ready.
+The build itself is validated by CI (`tests/test_build.sh full` and `minimal` on
+the sync PR). If you are unsure whether an edit produces valid output — a
+restructured list, a new conditional, a changed import — say so explicitly under
+**Requires human decision** rather than guessing. Do **not** try to run the
+build, and never edit the test harness to make something runnable.
 
 ### Step 7: Write the PR summary
 
-Post a comment (or update the PR body) with this structure:
+Write this Markdown to `/tmp/agent-summary.md`. The workflow inserts it into a
+single marked section of the sync PR body, so do not address the reader as
+though you were posting a comment. Use this structure:
 
 ```markdown
 ## 🤖 conf.py.jinja analysis for sphinx-stack {new_version}
@@ -156,7 +180,21 @@ Compared upstream conf.py: {old_version} → {new_version}
 
 ## Guardrails
 
-- You propose; the human disposes. Push edits to the sync PR branch, never merge.
+- You propose; the human disposes. Write to the sync PR branch, never merge.
 - Prefer leaving a change for human review over guessing when `jinja_location` is null and intent is unclear.
 - Never remove `preserve_entries` or edit anything in `skipped_changes`.
 - Never hardcode a value where the template uses a Copier variable or Jinja conditional.
+- **Never modify the test harness or CI configuration** — `tests/`, `tox.ini`,
+  `.github/workflows/`, or `copier.yml`'s test-only questions — to make a command
+  succeed or to get past a permission denial. The workflow rejects any change
+  outside `template/`, `copier.yml`, `scripts/conf_divergences.json`,
+  `scripts/extract_conf_values.py`, and `skills/onboard-existing-docs/`, and
+  the whole commit is then discarded.
+  `scripts/conf_section_map.json` is read-only input: a mapping change alters how
+  every future sync is applied, so propose it under **Requires human decision**
+  instead of editing it.
+- **Never work around a denied permission.** If you are denied a tool, stop and
+  report what you needed and why. A workaround is a silent failure the reviewer
+  cannot see.
+- Only write files that this skill requires. Speculative or unrelated edits
+  enlarge the diff the reviewer has to trust.
