@@ -45,6 +45,21 @@ def load_source(location: str) -> str:
     return Path(location).read_text(encoding="utf-8")
 
 
+def load_template(location: str | None) -> str | None:
+    """Read the template conf.py.jinja, or ``None`` when it is unavailable.
+
+    Returning ``None`` (rather than raising) keeps anchor counting optional: the
+    report then carries ``"line_anchor_matches": null`` instead of a misleading
+    zero.
+    """
+    if not location:
+        return None
+    try:
+        return Path(location).read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
 def parse(source: str) -> ast.Module:
     return ast.parse(source)
 
@@ -186,7 +201,20 @@ def resolve_divergence(change: dict, divergences: dict) -> dict:
     return change
 
 
-def enrich(change: dict, section_map: dict, requirements_lines: list, copier_data: dict) -> dict:
+def _count_anchor_matches(template_text: str | None, anchor: str) -> int | None:
+    """Count template lines containing ``anchor``; ``None`` if the text is missing."""
+    if template_text is None:
+        return None
+    return sum(1 for line in template_text.splitlines() if anchor in line)
+
+
+def enrich(
+    change: dict,
+    section_map: dict,
+    requirements_lines: list,
+    copier_data: dict,
+    template_text: str | None = None,
+) -> dict:
     """Attach jinja_location, ripple_checks, and default confidence."""
     key = change["key"]
     section = section_map.get(key)
@@ -195,6 +223,9 @@ def enrich(change: dict, section_map: dict, requirements_lines: list, copier_dat
         change["jinja_location"] = {
             "section": section["jinja_section"],
             "line_anchor": section["line_anchor"],
+            # A Jinja if/else fallback pair legitimately matches more than once,
+            # so the agent is told the count rather than inferring it.
+            "line_anchor_matches": _count_anchor_matches(template_text, section["line_anchor"]),
             "type": section["type"],
         }
         if section.get("copier_key"):
@@ -269,6 +300,7 @@ def build_report(
     copier_data: dict,
     old_version: str,
     new_version: str,
+    template_text: str | None = None,
 ) -> dict:
     old_tree = parse(old_src)
     new_tree = parse(new_src)
@@ -283,7 +315,7 @@ def build_report(
     skipped = []
     for change in changes:
         resolve_divergence(change, divergences)
-        enrich(change, section_map, requirements_lines, copier_data)
+        enrich(change, section_map, requirements_lines, copier_data, template_text)
         if change.get("suggested_action") == "skip":
             skipped.append(change)
         else:
@@ -311,6 +343,14 @@ def main():
     parser.add_argument("--old-upstream", required=True)
     parser.add_argument("--new-upstream", required=True)
     parser.add_argument("--section-map", required=True)
+    parser.add_argument(
+        "--template",
+        default=None,
+        help=(
+            "Path to the Jinja template to count line_anchor matches against. "
+            "Defaults to the 'template_path' declared in --section-map."
+        ),
+    )
     parser.add_argument("--divergences", required=True)
     parser.add_argument("--requirements", default=None)
     parser.add_argument("--copier", default=None)
@@ -322,8 +362,13 @@ def main():
     old_src = load_source(args.old_upstream)
     new_src = load_source(args.new_upstream)
 
-    section_map = json.loads(Path(args.section_map).read_text())["sections"]
+    section_map_data = json.loads(Path(args.section_map).read_text())
+    section_map = section_map_data["sections"]
     divergences = json.loads(Path(args.divergences).read_text())["divergences"]
+
+    # The map declares where the template lives; resolving it here keeps the
+    # anchor counts working for the CI invocation without a new required flag.
+    template_text = load_template(args.template or section_map_data.get("template_path"))
 
     requirements_lines = []
     if args.requirements and Path(args.requirements).exists():
@@ -342,6 +387,7 @@ def main():
         copier_data,
         args.old_version,
         args.new_version,
+        template_text,
     )
 
     output = json.dumps(report, indent=2)
