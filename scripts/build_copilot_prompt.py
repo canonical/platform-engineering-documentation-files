@@ -52,11 +52,27 @@ Instructions:
    template/docs/requirements.txt, copier.yml, scripts/extract_conf_values.py,
    skills/onboard-existing-docs/references/phase-6-reapply-customizations.md.
 3. Never edit anything listed under "SKIPPED CHANGES".
-4. Run `bash tests/test_build.sh full` and `bash tests/test_build.sh minimal`
-   to confirm the template still builds. Fix any failures you introduced.
-5. Do not create a git commit yourself; leave changes unstaged in the working
+4. You have read and write access only. There is no shell access and nobody is
+   available to approve a permission request, so any tool call that would ask for
+   approval is denied. Do not try to run the build and do not look for another
+   way to execute commands: CI runs `tests/test_build.sh full` and `minimal`, plus
+   lint and unit, on the pull request this lands in.
+5. Never modify `tests/`, `tox.ini`, `.github/workflows/`, or `copier.yml`'s
+   test-only questions to make a command succeed or to get past a denial.
+   Changes outside `template/`, `copier.yml`, `scripts/conf_divergences.json`,
+   `scripts/conf_section_map.json`, `scripts/extract_conf_values.py`, and
+   `skills/onboard-existing-docs/` are rejected by the workflow and the whole
+   commit is then discarded. You may add or correct section map entries so future
+   syncs place a key automatically, but every such edit must be listed under
+   "Requires human decision". A `line_anchor` that matches several lines is only
+   valid when they all belong to that key, as with an if/else fallback pair, and
+   `line_anchor_matches` tells you how many need the same edit.
+6. If an edit needs verification you cannot perform, or an instruction in the
+   skill conflicts with these limits, say so under "Requires human decision" in
+   your summary instead of working around it.
+7. Do not create a git commit yourself; leave changes unstaged in the working
    tree for the workflow to commit.
-6. Write your PR summary (using the skill's Step 7 template) to
+8. Write your PR summary (using the skill's Step 7 template) to
    {SUMMARY_OUTPUT_PATH} as the last thing you do.
 """
 
