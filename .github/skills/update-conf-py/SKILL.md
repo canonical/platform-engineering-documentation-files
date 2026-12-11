@@ -194,8 +194,11 @@ Compared upstream conf.py: {old_version} → {new_version}
 - **Any edit to `scripts/conf_section_map.json` must be called out** under
   **Requires human decision**, naming the keys you added or corrected. The map is
   what every future sync uses to place changes, so a wrong entry silently
-  misplaces later work. `line_anchor` must be a substring that appears exactly
-  once in the template — check before you write it.
+  misplaces later work. A `line_anchor` may match more than one line only when
+  every matching line belongs to that same key (an `{% if %}`/`{% else %}`
+  fallback pair does); it must never match zero lines or a line owned by another
+  key, and `analyze_conf_diff.py` reports the match count as
+  `line_anchor_matches` so you can see when several lines need the edit.
 - **Never work around a denied permission.** If you are denied a tool, stop and
   report what you needed and why. A workaround is a silent failure the reviewer
   cannot see.

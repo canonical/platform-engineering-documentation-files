@@ -64,8 +64,9 @@ Instructions:
    `skills/onboard-existing-docs/` are rejected by the workflow and the whole
    commit is then discarded. You may add or correct section map entries so future
    syncs place a key automatically, but every such edit must be listed under
-   "Requires human decision", and `line_anchor` must appear exactly once in the
-   template.
+   "Requires human decision". A `line_anchor` that matches several lines is only
+   valid when they all belong to that key, as with an if/else fallback pair, and
+   `line_anchor_matches` tells you how many need the same edit.
 6. If an edit needs verification you cannot perform, or an instruction in the
    skill conflicts with these limits, say so under "Requires human decision" in
    your summary instead of working around it.
