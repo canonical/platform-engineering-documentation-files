@@ -19,6 +19,36 @@ solution's scaffold, and re-applies the repository's customizations.
 
 See also: [`skills/onboard-existing-docs/SKILL.md`](../../skills/onboard-existing-docs/SKILL.md)
 
+## Reviewing how-to guides
+
+The `howto-guide-review` skill reviews individual how-to guides under `docs/how-to/`
+against a five-part rubric and cross-cutting principles. It reports actionable,
+specific findings with file and line references, suggests rewrites where possible,
+and groups its summary by rubric area.
+
+### Assumptions
+
+- The guides under review are reStructuredText (`.rst`) or MyST Markdown (`.md`).
+- The how-to landing page (`docs/how-to/index`) and documentation home page
+  (`docs/index`) are available for cross-reference checks.
+
+See also: [`skills/howto-guide-review/SKILL.md`](../../skills/howto-guide-review/SKILL.md)
+
+## Reviewing tutorials
+
+The `tutorial-guide-review` skill reviews individual tutorials under `docs/tutorial/`
+(or `docs/tutorials/`) against a 12-part rubric and cross-cutting principles.
+It reports actionable, specific findings with file and line references, suggests
+rewrites where possible, and groups its summary by rubric area.
+
+### Assumptions
+
+- The tutorials under review are reStructuredText (`.rst`) or MyST Markdown (`.md`).
+- The tutorial index (`docs/tutorial/index` or `docs/tutorials/index`) and
+  documentation home page (`docs/index`) are available for cross-reference checks.
+
+See also: [`skills/tutorial-guide-review/SKILL.md`](../../skills/tutorial-guide-review/SKILL.md)
+
 ## Syncing updates for `conf.py`
 
 The `update-conf-py` skill applies upstream `canonical/sphinx-stack` `conf.py` changes to
