@@ -134,6 +134,8 @@ Apply these throughout:
   "(if you need fine-grained control)").
 - **No numbered steps in headers.**
 - **Consistent phrasing across the whole guide.**
+- **Avoid code-formatting in headers** where a proper name works (prefer "HAProxy"
+  over `haproxy`); keep it consistent with the body.
 - **Related sections consolidated** where it helps (for example merge separate
   steps into a single "Verify" section).
 - **No hardcoded references to another guide's section titles** — they drift;
