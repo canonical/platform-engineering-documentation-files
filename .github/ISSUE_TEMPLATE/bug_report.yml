@@ -1,0 +1,74 @@
+name: Bug Report
+description: File a bug report
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for taking the time to fill out this bug report! Before submitting
+        your issue, make sure you are using the latest version of the template
+        and that the problem is not already reported.
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Bug Description
+      description: >
+        Describe the problem with the template or tooling. Add screenshots if
+        helpful.
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: How severe is the impact of this bug on your documentation workflow?
+      options:
+        - Low (minor issue or cosmetic problem)
+        - Medium (functionality degraded, workaround exists)
+        - High (major functionality broken, no workaround)
+        - Critical (blocks documentation builds or onboarding)
+    validations:
+      required: true
+  - type: textarea
+    id: impact-rationale
+    attributes:
+      label: Impact Rationale
+      description: >
+        If impact is high or critical, provide the rationale and any affected
+        repository or deadline.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: To Reproduce
+      description: Provide step-by-step instructions to reproduce the behaviour.
+      placeholder: |
+        1. Run `copier copy gh:canonical/platform-engineering-documentation-files.git .`
+        2. Answer the prompts
+        3. Run `make html` in `docs/`
+        4. Observe the failure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: >
+        Include the Copier version, Python version, operating system, whether this
+        happens in a generated project or a downstream repository, and the relevant
+        `.copier-answers.yml` values (redact sensitive information).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: >
+        Copy and paste any relevant build output or tracebacks. This is formatted
+        as code automatically.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context

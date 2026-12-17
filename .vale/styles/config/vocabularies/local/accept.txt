@@ -12,3 +12,5 @@ Read the Docs
 subtree
 templated
 unmanaged
+Jira
+uv
