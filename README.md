@@ -3,7 +3,7 @@
 Central management and maintenance solution for common files in Platform Engineering documentation sets.
 
 This repository is a [Copier](https://copier.readthedocs.io/) template that provides a
-standardised Sphinx documentation scaffold for downstream Platform Engineering
+standardized Sphinx documentation scaffold for downstream Platform Engineering
 repositories. Downstream repositories use Copier to generate and later update their
 documentation tooling from this single source of truth.
 

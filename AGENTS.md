@@ -16,7 +16,7 @@ This file gives AI agents a quick orientation for working in this repository. Re
   - `tests/` — `unittest` suite for `scripts/` and the Copier build integration test.
   - `skills/` — consumer-facing skills for downstream repositories.
   - `.github/skills/` — repository-internal skills used by workflows.
-  - `docs/` — repository documentation organised with Diátaxis.
+  - `docs/` — repository documentation organized with Diátaxis.
 - Verify changes with the smallest relevant commands:
   - `uvx tox -e lint` and `uvx tox -e unit` for `scripts/` changes.
   - `bash tests/test_build.sh full` and `bash tests/test_build.sh minimal` for
