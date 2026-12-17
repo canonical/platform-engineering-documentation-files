@@ -42,8 +42,8 @@
     },
     "html_favicon": {
       "jinja_section": "Project information",
-      "line_anchor": "html_favicon = \"{{ html_favicon }}\"",
-      "type": "jinja_conditional",
+      "line_anchor": "html_favicon = \"{{ html_favicon or",
+      "type": "copier_variable",
       "copier_key": "html_favicon"
     },
     "html_theme": {
