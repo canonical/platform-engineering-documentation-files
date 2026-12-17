@@ -32,7 +32,7 @@ repository's `.copier-answers.yml`.
 | Variable | Type | Default | Help | Used in |
 |---|---|---|---|---|
 | `ogp_image` | `str` | `"https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"` | URL for the social preview (Open Graph) image | `docs/conf.py` |
-| `html_favicon` | `str` | `""` | Path to a custom favicon (for example, `_static/favicon.png`). Leave empty to use the default. | `docs/conf.py` |
+| `html_favicon` | `str` | `""` | Path or URL for a custom favicon (for example, `_static/favicon.png`). Leave empty to use the default Canonical favicon (`https://assets.ubuntu.com/v1/49a1a858-favicon-32x32.png`). | `docs/conf.py` |
 
 ## License
 

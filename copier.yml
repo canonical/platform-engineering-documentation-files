@@ -76,7 +76,7 @@ ogp_image:
 
 html_favicon:
   type: str
-  help: Path to a custom favicon (e.g., '_static/favicon.png'). Leave empty to use the default.
+  help: Path or URL for a custom favicon (e.g., '_static/favicon.png'). Leave empty to use the default Canonical favicon.
   default: ""
 
 # ── License ────────────────────────────────────────────────────

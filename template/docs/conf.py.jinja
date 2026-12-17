@@ -45,9 +45,7 @@ ogp_site_name = project
 ogp_image = "{{ ogp_image }}"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
-{% if html_favicon %}
-html_favicon = "{{ html_favicon }}"
-{% endif %}
+html_favicon = "{{ html_favicon or 'https://assets.ubuntu.com/v1/49a1a858-favicon-32x32.png' }}"
 
 # The theme for the HTML output
 html_theme = "ulwazi"

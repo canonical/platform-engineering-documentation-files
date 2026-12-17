@@ -57,6 +57,12 @@
       "description": "Upstream sets html_title = project; the template omits it.",
       "rationale": "Ulwazi derives the title from project and appends ' documentation' only when needed, which matches the Copier project semantics."
     },
+    "html_favicon": {
+      "type": "templated_differently",
+      "rule": "ignore_upstream_changes",
+      "description": "Upstream leaves html_favicon commented out with a placeholder local path; the template always sets it from the Copier answer, falling back to the hosted Canonical favicon.",
+      "rationale": "The template restores the v2 default favicon for projects that do not provide a custom one while keeping the Copier override."
+    },
     "html_context": {
       "type": "partial_divergence",
       "rule": "ignore_upstream_changes",

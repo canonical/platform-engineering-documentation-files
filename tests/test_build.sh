@@ -199,6 +199,13 @@ fi
 # OpenGraph metadata injected into the page head
 assert_grep 'property="og:' "$BUILD_DIR/index.html" "sphinxext-opengraph injected og: meta tags"
 
+# Favicon link in the page head: custom in the full scenario, default otherwise
+if [[ "$SCENARIO" == "full" ]]; then
+    assert_grep '_static/favicon.png' "$BUILD_DIR/index.html" "custom favicon rendered"
+else
+    assert_grep 'https://assets.ubuntu.com/v1/49a1a858-favicon-32x32.png' "$BUILD_DIR/index.html" "default Canonical favicon rendered"
+fi
+
 # Extension-specific output on the extensions page
 EXT_PAGE="$BUILD_DIR/extensions/index.html"
 assert_grep "sd-card" "$EXT_PAGE" "sphinx-design card rendered"
