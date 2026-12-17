@@ -45,8 +45,7 @@ when you submit the changes.
   linting, documentation, and tests.
 - Submit the changes as a
   [pull request (PR)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
-  The PR template prompts you for a summary, test plan, review focus, and any
-  breaking changes.
+  The PR template prompts you for a summary, motivation, and checklist.
 
 Your changes will be reviewed in due time; if approved, they will be merged.
 
