@@ -26,6 +26,9 @@ This file gives AI agents a quick orientation for working in this repository. Re
   `scripts/sphinx_stack_sync_policy.json`, `scripts/conf_divergences.json`, or
   `scripts/conf_section_map.json` when a template change alters sync ownership or
   intentional divergences.
+- Sphinx-stack sync pull requests are automated from tagged sphinx-stack releases. For an
+  urgent upstream fix that isn't in a tagged release, apply it manually, note in the pull
+  request which upstream fix it mirrors, and reconcile with the next sync pull request.
 - Skills propose changes; a human reviews and merges their output. Do not push to
   `main` or open a pull request unless the user explicitly asks.
 - Use conventional commit-style messages where practical. All commits must be signed.

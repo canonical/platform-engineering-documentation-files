@@ -23,7 +23,10 @@ The downstream repositories using this solution apply the standard structure and
 The current `sphinx-stack` version used by this solution
 is pinned in [`template/.sphinx-stack-version`](../../template/.sphinx-stack-version).
 Upon a new tagged release of `sphinx-stack`, an automated scheduled workflow updates any
-affected files used in this solution, bumping `.sphinx-stack-version` in the process. 
+affected files used in this solution, bumping `.sphinx-stack-version` in the process.
+The automated sync only consumes tagged releases. If this repository needs an urgent fix
+from an unreleased `sphinx-stack` change, maintainers apply it manually and reconcile it
+with the next sync pull request.
 
 ## How upstream files are synced
 

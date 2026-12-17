@@ -224,8 +224,15 @@ Ownership is declarative:
 - `.github/skills/update-conf-py/SKILL.md` describes the agent-assisted workflow for
   applying upstream `conf.py` changes from `scripts/analyze_conf_diff.py` output.
 
+The sync workflow runs on a schedule and on demand against the latest tagged
+sphinx-stack release. It does not receive unreleased upstream changes. If this
+repository needs an urgent fix from sphinx-stack that hasn't shipped in a tagged
+release, apply the change manually in the affected template files, state in the PR
+description which upstream commit or fix it mirrors, and reconcile it with the next
+sync PR once the release ships. The automated sync may report a conflict until then.
+
 Do not hand-edit files owned by the sync workflow unless you are intentionally
-fixing a sync failure. If you change `template/` in a way that conflicts with
+fixing a sync failure or applying an unreleased upstream fix. If you change `template/` in a way that conflicts with
 upstream, update the owning script or JSON file in the same PR and explain why in
 the PR description.
 
@@ -247,8 +254,11 @@ CI runs:
 - `.github/workflows/copier-update.yml`: reusable downstream update workflow.
 
 Dependency updates are automated with Renovate; avoid duplicate dependency pull requests.
-Sphinx-stack sync pull requests are also automated. If you need to change synced template
-files, prefer updating the policy, state, or skill metadata alongside the change.
+Sphinx-stack sync pull requests are also automated, but only from tagged sphinx-stack
+releases. For an urgent unreleased upstream fix, apply it manually as described in
+[Sphinx-stack synchronization](#sphinx-stack-synchronization). If you need to change
+synced template files for a repository-owned reason, prefer updating the policy, state,
+or skill metadata alongside the change.
 
 ## Contributing skills
 
