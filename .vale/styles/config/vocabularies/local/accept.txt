@@ -4,6 +4,7 @@ favicon
 gatekeeping
 GitHub Actions
 intersphinx
+Jira
 Makefile
 onboarding
 onboards
@@ -12,3 +13,4 @@ Read the Docs
 subtree
 templated
 unmanaged
+uv

@@ -3,7 +3,7 @@
 Central management and maintenance solution for common files in Platform Engineering documentation sets.
 
 This repository is a [Copier](https://copier.readthedocs.io/) template that provides a
-standardised Sphinx documentation scaffold for downstream Platform Engineering
+standardized Sphinx documentation scaffold for downstream Platform Engineering
 repositories. Downstream repositories use Copier to generate and later update their
 documentation tooling from this single source of truth.
 
@@ -25,7 +25,7 @@ organized around the [Diátaxis](https://diataxis.fr/) framework.
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.15 (matches CI)
 - Git 2.27+
 - Copier installed: `pipx install copier` or `uv tool install copier`
 
@@ -42,7 +42,10 @@ license, etc.). Answer them to generate your documentation scaffold.
 
 After generation, review the changes and commit.
 
-## Contributing to this template
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full contribution process,
+including coding standards, tests, skills, and documentation checks.
 
 To make changes to the template itself:
 
@@ -74,4 +77,4 @@ third-party sites, so it is kept out of the default CI run):
 
 * `RUN_LINKCHECK=1 bash tests/test_build.sh`
 
-**Requirements**: Python 3.10+ with the `venv` module, Git 2.27+, GNU Make, and Copier (`pipx install copier`).
+**Requirements**: Python 3.15 with the `venv` module, Git 2.27+, GNU Make, and Copier (`pipx install copier`).
