@@ -73,7 +73,7 @@ Process `skipped_changes` only by summarizing them; never edit the template for 
 
 ### Step 2: Apply mechanical changes
 
-Use `jinja_location.line_anchor` to find the target in `template/docs/conf.py.jinja`, then apply `suggested_action`:
+Use `jinja_location.line_anchor` to find the target in `template/docs/conf.py.jinja`, then apply `suggested_action`. `jinja_location.line_anchor_matches` reports how many template lines the anchor hits; apply the same edit to **every** match, not just the first. A value above one is normal for a Jinja `{% if %}`/`{% else %}` fallback pair (for example `ogp_site_url` and `html_baseurl`). A `null` count means the template was not readable during analysis — locate the anchor by hand and apply the edit without treating the anchor as stale. How each action is applied:
 
 | `suggested_action` | How to apply |
 |---|---|

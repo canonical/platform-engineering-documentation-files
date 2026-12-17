@@ -1,5 +1,5 @@
 {
-  "_comment": "Maps each upstream conf.py config key to its location in template/docs/conf.py.jinja. Consumed by scripts/analyze_conf_diff.py. 'line_anchor' is a unique substring used to locate the key in the template. 'type' drives how a detected change is applied. 'copier_key' links a value to a copier.yml variable when type is 'copier_variable'.",
+  "_comment": "Maps each upstream conf.py config key to its location in template/docs/conf.py.jinja. Consumed by scripts/analyze_conf_diff.py. 'line_anchor' is a substring that must match at least one line of the template; it may match several lines, but every matching line must belong to this key and no line may be matched by another key's anchor. Jinja if/else fallback pairs (ogp_site_url, html_baseurl) therefore yield two matches, which is valid. 'type' drives how a detected change is applied. 'copier_key' links a value to a copier.yml variable when type is 'copier_variable'.",
   "template_path": "template/docs/conf.py.jinja",
   "sections": {
     "project": {
@@ -184,8 +184,8 @@
     },
     "intersphinx_mapping": {
       "jinja_section": "Configuration extras",
-      "line_anchor": "# intersphinx_mapping = {",
-      "type": "commented_out"
+      "line_anchor": "intersphinx_mapping = {",
+      "type": "dict"
     }
   }
 }
