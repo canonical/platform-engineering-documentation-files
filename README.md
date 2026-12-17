@@ -42,7 +42,7 @@ license, etc.). Answer them to generate your documentation scaffold.
 
 After generation, review the changes and commit.
 
-## Contributing to this template
+## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full contribution process,
 including coding standards, tests, skills, and documentation checks.

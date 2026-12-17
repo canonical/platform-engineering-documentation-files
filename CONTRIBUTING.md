@@ -193,7 +193,7 @@ Changes in this repository do not make the contributor responsible for updating
 downstream repositories. Downstream consumers receive template changes the next
 time they run `copier update`.
 
-To test a template change end to end:
+To test a template change end to end, run:
 
 ```bash
 tmpdir=$(mktemp -d)
@@ -295,15 +295,15 @@ When adding or changing a skill:
 Documentation for this repository lives in `docs/` and follows the
 [Diátaxis](https://diataxis.fr/) framework:
 
-- `docs/how-to/`: task-oriented guides that answer "how do I do X?". Use these for
+- `docs/how-to/`: task-oriented guides. Use these for
   practical steps that help a reader accomplish a specific goal.
-- `docs/reference/`: information-oriented descriptions that answer "what is X?". Use
+- `docs/reference/`: information-oriented descriptions.. Use
   these for technical descriptions of variables, files, scripts, workflows, and
   behavior that readers consult rather than read end to end.
-- `docs/explanation/`: understanding-oriented discussion that answers "why is it
-  like this?". Use these for design decisions, trade-offs, context, and opinions.
-- `docs/tutorials/`: (introduce when needed) learning-oriented material that answers
-  "can you teach me to do X?". Use these for guided, end-to-end lessons that lead a
+- `docs/explanation/`: understanding-oriented discussion of concepts.
+  Use these for design decisions, trade-offs, context, and opinions.
+- `docs/tutorials/`: (introduce when needed) learning-oriented material.
+  Use these for guided, end-to-end lessons that lead a
   newcomer through a working result.
 
 Place a new page in the quadrant that matches what the reader needs from it, not the
