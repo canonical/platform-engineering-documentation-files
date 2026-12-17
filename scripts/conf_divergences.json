@@ -66,7 +66,7 @@
     "html_context": {
       "type": "partial_divergence",
       "rule": "ignore_upstream_changes",
-      "description": "Values are templated from Copier variables; discourse is hardcoded to https://discourse.charmhub.io/; default_source_extension is set to .md; feedback depends on github_url; logo_title, logo_link_URL and logo_img_URL are hardcoded to the Canonical brand values and the upstream TODO comment is dropped.",
+      "description": "Values are templated from Copier variables; product_page is the documentation home URL and link1_name/link1_URL/link2_name/link2_URL add optional header links; discourse is hardcoded to https://discourse.charmhub.io/; default_source_extension is set to .md; feedback depends on github_url; logo_title, logo_link_URL and logo_img_URL are hardcoded to the Canonical brand values and the upstream TODO comment is dropped.",
       "rationale": "Downstream projects share one Discourse instance, are written in MyST, and all use the Canonical banner logo (Ulwazi renders an empty logo if these keys are unset). Review upstream html_context changes manually."
     }
   }

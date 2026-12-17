@@ -46,6 +46,10 @@ def extract_conf_values(conf_path: str) -> dict:
     # ── html_context dictionary entries ────────────────────────
     html_context_targets = {
         "product_page": "product_page",
+        "link1_name": "link1_name",
+        "link1_URL": "link1_URL",
+        "link2_name": "link2_name",
+        "link2_URL": "link2_URL",
         "mattermost": "mattermost",
         "matrix": "matrix",
         "github_url": "github_url",

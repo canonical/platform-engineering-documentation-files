@@ -60,7 +60,11 @@ If the script is unavailable, manually read `docs/conf.py` and extract each valu
 | `copyright = ...` | (not a direct variable) | Template uses `datetime.date.today().year` |
 | `ogp_image = "..."` | `ogp_image` | |
 | `html_favicon = "..."` | `html_favicon` | May be absent |
-| `html_context["product_page"]` | `product_page` | |
+| `html_context["product_page"]` | `product_page` | Documentation home URL without `https://`; links the header project name |
+| `html_context["link1_name"]` | `link1_name` | Optional first additional header link name |
+| `html_context["link1_URL"]` | `link1_URL` | Optional first additional header link URL |
+| `html_context["link2_name"]` | `link2_name` | Optional second additional header link name |
+| `html_context["link2_URL"]` | `link2_URL` | Optional second additional header link URL |
 | `html_context["mattermost"]` | `mattermost` | |
 | `html_context["matrix"]` | `matrix` | |
 | `html_context["github_url"]` | `github_url` | |

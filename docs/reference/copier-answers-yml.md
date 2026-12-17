@@ -16,7 +16,11 @@ repository's `.copier-answers.yml`.
 
 | Variable | Type | Default | Help | Used in |
 |---|---|---|---|---|
-| `product_page` | `str` | `""` | Product website URL without the `https://` prefix (for example, `ubuntu.com/lxd`). Leave empty if none. | `docs/conf.py` |
+| `product_page` | `str` | `""` | Documentation home page URL without the `https://` prefix; links the project name in the header (for example, `canonical.com/my-project/docs`). Leave empty to link to the documentation root instead. | `docs/conf.py` |
+| `link1_name` | `str` | `""` | Display name for the first additional header link (for example, `Charmhub`). Requires `link1_URL` to render; leave both empty to omit the link. | `docs/conf.py` |
+| `link1_URL` | `str` | `""` | Full URL for the first additional header link (for example, `https://charmhub.io/my-charm`). Requires `link1_name` to render. | `docs/conf.py` |
+| `link2_name` | `str` | `""` | Display name for the second additional header link. Requires `link2_URL` to render; leave both empty to omit the link. | `docs/conf.py` |
+| `link2_URL` | `str` | `""` | Full URL for the second additional header link. Requires `link2_name` to render. | `docs/conf.py` |
 | `mattermost` | `str` | `""` | Your Mattermost channel URL. Leave empty if none. | `docs/conf.py` |
 | `matrix` | `str` | `""` | Your Matrix channel URL. Leave empty if none. | `docs/conf.py` |
 | `github_url` | `str` | `""` | GitHub repository URL for "Edit on GitHub" links and issue reporting. Leave empty to hide the feedback button and edit links. | `docs/conf.py` |

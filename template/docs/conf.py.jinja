@@ -53,8 +53,16 @@ html_theme = "ulwazi"
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
 html_context = {
-    # Product page URL; can be different from product docs URL
+    # Documentation home page URL; links the project name in the header.
+    # Leave empty to link to the documentation root instead.
     "product_page": "{{ product_page }}",
+    # Additional top-level header links; each requires both a name and a URL.
+    # For example, link a Charmhub page with "Charmhub" and
+    # "https://charmhub.io/<charm>".
+    "link1_name": "{{ link1_name }}",
+    "link1_URL": "{{ link1_URL }}",
+    "link2_name": "{{ link2_name }}",
+    "link2_URL": "{{ link2_URL }}",
     # Discourse instance URL
     "discourse": "https://discourse.charmhub.io/",
     # Your Mattermost channel URL

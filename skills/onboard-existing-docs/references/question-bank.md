@@ -25,7 +25,11 @@ and optional values.
 |---|---|---|
 | `project` | `{value}` | Official project/product name |
 | `author` | `{value}` | Copyright footer author name |
-| `product_page` | `{value}` | Product website URL |
+| `product_page` | `{value}` | Documentation home page URL (without `https://`) linked from the header project name |
+| `link1_name` | `{value}` | First additional header link display name |
+| `link1_URL` | `{value}` | First additional header link URL (for example, Charmhub) |
+| `link2_name` | `{value}` | Second additional header link display name |
+| `link2_URL` | `{value}` | Second additional header link URL |
 | `mattermost` | `{value}` | Mattermost channel URL |
 | `matrix` | `{value}` | Matrix channel URL |
 | `github_url` | `{value}` | GitHub repository URL |
