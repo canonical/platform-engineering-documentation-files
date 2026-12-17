@@ -64,6 +64,19 @@ merged, and removed files and anything that needs attention.
 A downstream repository manages its updates using `copier update` to pull in the changes.
 This solution contains a callable workflow to automatically detect and propagate the update.
 
+### How the sync commits are created
+
+Both workflows that open a pull request here use `canonical/create-pull-request`, which
+builds the commit through the GitHub Git Data API instead of running `git push`. GitHub
+itself authors and signs those commits, so they satisfy the repository's
+`required_signatures` rule. A commit produced by `git commit` on a hosted runner carries no
+signature and cannot be pushed, which is why the `analyze-conf-py` job publishes the agent's
+edits with `scripts/commit_agent_changes.py` rather than pushing them.
+
+That helper fast-forwards the sync branch only. It refuses to write when the branch has
+moved since the changes were prepared, and it rejects any edit outside the paths the skill
+is allowed to touch, so the changes the agent proposes are the only ones that can land.
+
 ## Three-way merge and conflict resolution
 
 `copier update` re-renders the template at the new version and re-applies the
