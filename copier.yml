@@ -25,22 +25,22 @@ product_page:
 
 link1_name:
   type: str
-  help: Display name for the first additional header link (e.g., 'Charmhub'). Requires link1_URL; leave both empty to omit the link.
+  help: Display name for the first additional header link (e.g., 'Charmhub'). Requires link1_URL to render; leave both empty to omit the link.
   default: ""
 
 link1_URL:
   type: str
-  help: Full URL for the first additional header link (e.g., 'https://charmhub.io/my-charm'). Requires link1_name.
+  help: Full URL for the first additional header link (e.g., 'https://charmhub.io/my-charm'). Requires link1_name to render.
   default: ""
 
 link2_name:
   type: str
-  help: Display name for the second additional header link. Requires link2_URL; leave both empty to omit the link.
+  help: Display name for the second additional header link. Requires link2_URL to render; leave both empty to omit the link.
   default: ""
 
 link2_URL:
   type: str
-  help: Full URL for the second additional header link. Requires link2_name.
+  help: Full URL for the second additional header link. Requires link2_name to render.
   default: ""
 
 mattermost:
