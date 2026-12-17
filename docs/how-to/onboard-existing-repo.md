@@ -33,8 +33,8 @@ for the full list.
 Pay special attention to:
 
 - `project`, `author`, `copyright`
-- All entries in `html_context` (product page, Discourse, Mattermost,
-  Matrix, GitHub URL, branch, folder, product tag)
+- All entries in `html_context` (documentation home page, additional header
+  links, Discourse, Mattermost, Matrix, GitHub URL, branch, folder)
 - `ogp_image`, `html_favicon`
 - Any custom Sphinx extensions or configuration not covered by the template
 

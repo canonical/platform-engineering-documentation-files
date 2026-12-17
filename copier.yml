@@ -20,7 +20,27 @@ author:
 # ── URLs & community ───────────────────────────────────────────
 product_page:
   type: str
-  help: Product website URL without the 'https://' prefix (e.g., 'ubuntu.com/lxd'). Leave empty if none.
+  help: Documentation home page URL without the 'https://' prefix; links the project name in the header (e.g., 'canonical.com/my-project/docs'). Leave empty to link to the documentation root instead.
+  default: ""
+
+link1_name:
+  type: str
+  help: Display name for the first additional header link (e.g., 'Charmhub'). Requires link1_URL; leave both empty to omit the link.
+  default: ""
+
+link1_URL:
+  type: str
+  help: Full URL for the first additional header link (e.g., 'https://charmhub.io/my-charm'). Requires link1_name.
+  default: ""
+
+link2_name:
+  type: str
+  help: Display name for the second additional header link. Requires link2_URL; leave both empty to omit the link.
+  default: ""
+
+link2_URL:
+  type: str
+  help: Full URL for the second additional header link. Requires link2_name.
   default: ""
 
 mattermost:

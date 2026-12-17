@@ -55,7 +55,11 @@ case "$SCENARIO" in
         # Every field populated to exercise all conditional branches
         copier copy --defaults --overwrite --quiet \
             "${COMMON_DATA[@]}" \
-            --data "product_page=example.com" \
+            --data "product_page=example.com/test-project/docs" \
+            --data "link1_name=Charmhub" \
+            --data "link1_URL=https://charmhub.io/test-project" \
+            --data "link2_name=GitHub" \
+            --data "link2_URL=https://github.com/example/test" \
             --data "mattermost=https://chat.example.com" \
             --data "matrix=https://matrix.example.com" \
             --data "github_url=https://github.com/example/test" \
@@ -180,6 +184,16 @@ assert_grep "C4Context" "$BUILD_DIR/extensions/index.html" "C4Context mermaid di
 assert_grep "discourse.charmhub.io" "$BUILD_DIR/index.html" "Discourse link rendered"
 if [[ "$SCENARIO" == "full" ]]; then
     assert_grep "github.com/example/test/edit/main/docs/index.md" "$BUILD_DIR/index.html" "edit link rendered"
+    assert_grep 'href="https://example.com/test-project/docs"' "$BUILD_DIR/index.html" "header project name links to product_page"
+    assert_grep 'href="https://charmhub.io/test-project"' "$BUILD_DIR/index.html" "first additional header link rendered"
+    assert_grep "Charmhub" "$BUILD_DIR/index.html" "first additional header link name rendered"
+    assert_grep 'href="https://github.com/example/test"' "$BUILD_DIR/index.html" "second additional header link rendered"
+else
+    if grep -q 'href="https://charmhub.io' "$BUILD_DIR/index.html"; then
+        echo "FAIL: Unexpected additional header link rendered in minimal scenario" >&2
+        exit 1
+    fi
+    echo "  ✓ No additional header links rendered without link names and URLs"
 fi
 
 # OpenGraph metadata injected into the page head

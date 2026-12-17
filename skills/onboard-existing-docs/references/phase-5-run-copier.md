@@ -38,7 +38,9 @@ Construct the command using `--data` flags for each confirmed value. Use `--defa
 copier copy --defaults --overwrite \
   --data "project=MyProject" \
   --data "author=Canonical Ltd." \
-  --data "product_page=charmhub.io/my-charm" \
+  --data "product_page=canonical.com/juju/docs/my-charm" \
+  --data "link1_name=Charmhub" \
+  --data "link1_URL=https://charmhub.io/my-charm" \
   --data "matrix=https://matrix.to/#/#my-channel:ubuntu.com" \
   --data "github_url=https://github.com/canonical/my-repo" \
   --data "docs_host=canonical.com" \
